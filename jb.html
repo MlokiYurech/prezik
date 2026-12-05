@@ -9,16 +9,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --turq:#00D9B0;
-    --turq-soft:#7FE8D6;
-    --turq-deep:#00A688;
-    --ink:#0B1310;
-    --navy:#101A16;
-    --line:#1E2E27;
-    --white:#F2FFF9;
-    --muted:#9FB6AC;
+    --turq:#7700D9;
+    --turq-soft:#B07FE8;
+    --turq-deep:#5600A6;
+    --ink:#100B13;
+    --navy:#15101A;
+    --line:#261E2E;
+    --white:#FBF2FF;
+    --muted:#AC9FB6;
     --err:#FF6B5E;
-    --ok:#5BDB93;
+    --ok:#AE5BDB;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   body{font-family:'Manrope',ui-sans-serif,system-ui,sans-serif;color:var(--white);background:var(--ink);min-height:100vh;background:
@@ -64,9 +64,9 @@
 <div class="grid-bg"></div>
 <div class="wrap">
   <a class="back" href="index.html">← К программе</a>
-  <div class="eyebrow">Исовская школа · Выборы 2026</div>
-  <h1>Напиши <span class="hl">президенту</span></h1>
-  <p class="sub">Идея, вопрос, жалоба или пожелание. Письмо улетит прямо мне на почту, я передам его директору и Управляющему совета.</p>
+  <div class="eyebrow">Исовская школа</div>
+  <h1>Сообщи <span class="hl">о буллинге</span></h1>
+  <p class="sub">Единственый способ сообщить о буллинге, безопастно, мы свяжемся с вами и решим ваш конфликт.</p>
 
   <div class="card">
     <div class="alert err" id="errorbox"></div>
@@ -80,7 +80,7 @@
 
       <div class="row">
         <div class="field">
-          <label>Твоё ФИ <span class="req">*</span></label>
+          <label>Твоё ФИО <span class="req">*</span></label>
           <input type="text" id="name" placeholder="Как тебя зовут?">
         </div>
         <div class="field">
@@ -90,18 +90,18 @@
       </div>
 
       <div class="field">
-        <label>Твоё письмо <span class="req">*</span></label>
-        <textarea id="msg" placeholder="Напиши, что хочешь изменить в школе, что тебя беспокоит или какую идею предлагаешь…"></textarea>
+        <label>Твоя жалоба <span class="req">*</span></label>
+        <textarea id="msg" placeholder="Напиши, кто, как и при каких условиях тебя обижает, мы поможем тебею."></textarea>
       </div>
 
       <label class="consent">
         <input type="checkbox" id="consent">
-        <span>Согласен(на), что моё письмо будет передано директору и Управляющему совета.</span>
+        <span>Согласен(на), что моё письмо будет передано директору и/или администрации посёлка, мои слова могут быть использованы против меня и других, о ком я сообщил в письме.</span>
       </label>
 
       <button type="submit" id="submit">
         <span class="spinner" id="spinner"><span class="ring"></span>Отправляем…</span>
-        <span id="btnlabel">Отправить письмо</span>
+        <span id="btnlabel">Отправить жалобу</span>
       </button>
       <p class="hint">Письмо прилетит мне автоматически. Если что-то срочное — напиши ещё раз или найди в школе.</p>
     </form>
