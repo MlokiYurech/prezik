@@ -2,166 +2,562 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Напиши нам</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Чат о буллинге — Мыйня Марк</title>
+<link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --turq:#9500FF;
-    --turq-soft:#B07FE8;
-    --turq-deep:#5600A6;
-    --ink:#100B13;
-    --navy:#15101A;
-    --line:#261E2E;
-    --white:#FBF2FF;
-    --muted:#AC9FB6;
+    --vio:#B77AFF;
+    --vio-soft:#DFDBFA;
+    --vio-dim:#C1A8FF;
+    --vio-deep:#7F2BDF;
+    --ink:#0F0A12;
+    --panel:#161019;
+    --panel2:#1D1625;
+    --line:#2A2138;
+    --white:#F4EFFF;
+    --muted:#A99BC0;
     --err:#FF6B5E;
-    --ok:#AE5BDB;
+    --ok:#5BDB93;
+    --warn:#FFC94D;
   }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:'Manrope',ui-sans-serif,system-ui,sans-serif;color:var(--white);background:var(--ink);min-height:100vh;background:
-    radial-gradient(100% 80% at 90% -10%, rgba(0,217,176,.14) 0%, transparent 55%),
-    radial-gradient(100% 90% at -10% 110%, rgba(0,217,176,.08) 0%, transparent 55%),
-    var(--ink);}
-  .grid-bg{position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(0,217,176,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,217,176,.05) 1px,transparent 1px);background-size:56px 56px;}
-  .wrap{width:min(640px,100%);position:relative;z-index:2;margin:0 auto;padding:clamp(2rem,6vh,4rem) clamp(1.2rem,4vw,2rem);}
-  .back{display:inline-flex;align-items:center;gap:.5rem;color:var(--muted);text-decoration:none;font-weight:700;font-size:.9rem;margin-bottom:1.5rem;transition:color .15s;}
-  .back:hover{color:var(--turq);}
-  .eyebrow{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--turq-soft);font-weight:800;margin-bottom:1rem;text-align:center;}
-  h1{font-size:clamp(1.7rem,5vw,2.7rem);font-weight:900;letter-spacing:-.02em;text-align:center;line-height:1.05;}
-  h1 .hl{color:var(--turq);}
-  .sub{color:var(--muted);text-align:center;margin:1rem auto 0;max-width:48ch;line-height:1.5;font-size:1.02rem;}
-  .card{background:linear-gradient(180deg,rgba(17,28,23,.92),rgba(11,19,16,.95));border:1px solid var(--line);border-radius:24px;padding:clamp(1.4rem,4vw,2.3rem);margin-top:2rem;box-shadow:0 24px 60px rgba(0,0,0,.4);}
-  form{display:flex;flex-direction:column;gap:1.1rem;}
-  .field{display:flex;flex-direction:column;gap:.45rem;}
-  .field label{font-weight:800;font-size:.92rem;}
-  .req{color:var(--turq);}
-  input,textarea{background:#0B1310;border:1px solid var(--line);border-radius:14px;padding:.9rem 1.05rem;color:var(--white);font-family:inherit;font-size:1rem;transition:border-color .15s,box-shadow .15s;}
-  input:focus,textarea:focus{outline:none;border-color:var(--turq);box-shadow:0 0 0 3px rgba(0,217,176,.15);}
-  textarea{resize:vertical;min-height:130px;line-height:1.5;}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:'Manrope',ui-sans-serif,system-ui,sans-serif;
+    color:var(--white);
+    background:
+      radial-gradient(120% 90% at 90% -10%, rgba(183,122,255,.16) 0%, transparent 55%),
+      radial-gradient(120% 90% at -10% 110%, rgba(183,122,255,.08) 0%, transparent 55%),
+      var(--ink);
+    height:100dvh;overflow:hidden;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+  input,textarea,select{font-family:inherit;font-size:1rem;color:var(--white);}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--vio);}
+
+  /* ============ БЫСТРЫЙ ВХОД (форма) ============ */
+  .portal{height:100dvh;display:flex;flex-direction:column;overflow-y:auto;}
+  .portal-inner{width:min(720px,100%);margin:0 auto;padding:clamp(1.2rem,4vw,2.5rem);padding-bottom:env(safe-area-inset-bottom,0);}
+  .portal-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+  .portal-top .back{color:var(--muted);font-weight:700;font-size:.9rem;text-decoration:none;padding:.4rem 0;}
+  .portal-top .back:hover{color:var(--vio);}
+  h1{font-size:clamp(1.6rem,5vw,2.4rem);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin-top:2rem;}
+  h1 .hl{color:var(--vio);}
+  .sub{color:var(--muted);margin-top:.7rem;line-height:1.5;max-width:52ch;font-size:.98rem;}
+  .tabs{display:flex;gap:.4rem;margin-top:1.8rem;background:rgba(20,14,29,.65);border:1px solid var(--line);border-radius:14px;padding:.35rem;}
+  .tab{flex:1;padding:.8rem .5rem;border-radius:10px;color:var(--muted);font-weight:800;font-size:.9rem;transition:all .15s;}
+  .tab small{display:block;font-size:.68rem;font-weight:700;opacity:.7;margin-top:2px;}
+  .tab.active{background:var(--vio);color:#140E1D;}
+  .card{background:linear-gradient(180deg,rgba(22,16,25,.94),rgba(15,10,18,.96));border:1px solid var(--line);border-radius:20px;padding:clamp(1.2rem,4vw,1.9rem);margin-top:1.1rem;}
+  .pane{display:none;}
+  .pane.active{display:block;}
+
+  .field{margin-bottom:1rem;}
+  .field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:.4rem;}
+  .pl{color:var(--vio);}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-  .note{background:rgba(0,217,176,.08);border:1px solid rgba(0,217,176,.25);border-radius:12px;padding:.8rem 1rem;font-size:.9rem;color:var(--turq-soft);line-height:1.5;}
-  .consent{display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;color:var(--muted);line-height:1.45;}
-  .consent input[type=checkbox]{margin-top:.15rem;accent-color:var(--turq);width:1.1rem;height:1.1rem;flex:0 0 auto;}
-  .consent b{color:var(--white);}
-  button[type=submit]{background:var(--turq);color:#04130e;border:none;border-radius:16px;padding:1rem;font-family:inherit;font-weight:900;font-size:1.05rem;cursor:pointer;transition:transform .12s,background .15s,box-shadow .15s;text-align:center;}
-  button[type=submit]:hover{background:var(--turq-soft);transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,217,176,.25);}
-  button[type=submit]:disabled{opacity:.55;cursor:progress;transform:none;}
-  .hint{font-size:.8rem;color:#5E7669;text-align:center;margin-top:1.1rem;line-height:1.5;}
-  .alert{display:none;border-radius:12px;padding:.85rem 1rem;font-size:.9rem;font-weight:600;line-height:1.45;margin-bottom:1rem;}
+  input,textarea,select{background:#0B0710;border:1px solid var(--line);border-radius:13px;padding:.85rem 1rem;width:100%;transition:border-color .15s,box-shadow .15s;}
+  textarea{resize:vertical;min-height:110px;line-height:1.5;}
+  .note{background:rgba(183,122,255,.09);border:1px solid rgba(183,122,255,.28);border-radius:12px;padding:.75rem .95rem;font-size:.86rem;color:var(--vio-soft);line-height:1.5;margin-bottom:1rem;}
+  .btn{display:block;width:100%;background:var(--vio);color:#140E1D;border-radius:14px;padding:1rem;font-weight:900;font-size:1.02rem;transition:transform .1s,background .15s;}
+  .btn:hover{background:var(--vio-soft);}
+  .btn:disabled{opacity:.55;cursor:progress;}
+  .btn.ghost{background:transparent;color:var(--vio);border:2px solid var(--vio);}
+  .btn.ghost:hover{background:rgba(183,122,255,.1);}
+  .alert{display:none;border-radius:12px;padding:.8rem 1rem;font-size:.88rem;font-weight:600;line-height:1.4;margin-bottom:1rem;}
   .alert.err{background:rgba(255,107,94,.12);border:1px solid var(--err);color:var(--err);}
   .alert.ok{background:rgba(91,219,147,.12);border:1px solid var(--ok);color:var(--ok);}
-  .spinner{display:none;align-items:center;justify-content:center;gap:.6rem;}
-  .spinner.show{display:flex;}
-  .spinner .ring{width:1.1rem;height:1.1rem;border:2px solid rgba(4,19,14,.3);border-top-color:#04130e;border-radius:50%;animation:spin .8s linear infinite;}
-  @keyframes spin{to{transform:rotate(360deg);}}
-  @media(max-width:520px){.row{grid-template-columns:1fr;}}
+
+  /* Экран «получил номер+пароль» */
+  .success{text-align:center;}
+  .success .big{background:linear-gradient(180deg,rgba(22,16,25,.9),rgba(15,10,18,.95));border:1px solid var(--line);border-radius:18px;padding:1.4rem;margin-top:.6rem;}
+  .success .lbl{color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.04em;}
+  .success .val{font-size:2rem;font-weight:900;color:var(--vio);letter-spacing:.03em;margin-top:.2rem;}
+  .success .val.pass{color:var(--warn);}
+  .success .actions{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap;}
+  .success .actions .btn{flex:1;min-width:140px;width:auto;}
+
+  /* ============ ЧАТ УЧЕНИКА (полный экран) ============ */
+  .screen{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;background:var(--ink);}
+  .screen.on{display:flex;}
+  .chatH{
+    display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+    padding:.7rem 1rem;padding-top:calc(.7rem + env(safe-area-inset-top,0));
+    background:var(--panel);border-bottom:1px solid var(--line);flex-shrink:0;
+  }
+  .chatH .left{display:flex;align-items:center;gap:.7rem;min-width:0;}
+  .chatH .backb{width:38px;height:38px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex:0 0 auto;}
+  .chatH .who{min-width:0;}
+  .chatH .no{font-weight:900;color:var(--vio);font-size:.95rem;}
+  .chatH .from{font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .st{display:inline-flex;align-items:center;gap:.4rem;font-weight:900;font-size:.76rem;padding:.4rem .8rem;border-radius:999px;background:rgba(183,122,255,.14);color:var(--vio-dim);border:1px solid rgba(183,122,255,.4);flex:0 0 auto;}
+  .st.work{background:rgba(255,201,77,.12);color:var(--warn);border-color:rgba(255,201,77,.4);}
+  .st.done{background:rgba(91,219,147,.14);color:var(--ok);border-color:rgba(91,219,147,.4);}
+  .st.closed{background:rgba(169,155,192,.12);color:var(--muted);border-color:rgba(169,155,192,.35);}
+
+  .msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.5rem;}
+  .msgs::-webkit-scrollbar{width:6px;}
+  .msgs::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px;}
+  .msgs .empty{text-align:center;color:var(--muted);margin:auto;font-size:.9rem;}
+  .m{max-width:78%;padding:.6rem .85rem;border-radius:14px;font-size:.92rem;line-height:1.4;white-space:pre-wrap;word-break:break-word;}
+  .m .mh{font-size:.7rem;font-weight:800;margin-bottom:.2rem;opacity:.75;}
+  .m .mt{font-size:.68rem;color:var(--muted);margin-top:.3rem;}
+  .m.me{align-self:flex-start;background:rgba(183,122,255,.16);border:1px solid rgba(183,122,255,.32);border-top-left-radius:4px;}
+  .m.they{align-self:flex-end;background:rgba(91,219,147,.13);border:1px solid rgba(91,219,147,.3);border-top-right-radius:4px;}
+  .m.chief{align-self:flex-end;background:rgba(127,208,117,.15);border:1px solid rgba(91,219,147,.3);border-top-right-radius:4px;}
+
+  .inp{display:flex;gap:.55rem;padding:.75rem 1rem;padding-bottom:calc(.75rem + env(safe-area-inset-bottom,0));background:var(--panel);border-top:1px solid var(--line);flex-shrink:0;}
+  .inp input{flex:1;background:#0B0710;border:1px solid var(--line);border-radius:13px;padding:.8rem 1rem;}
+  .inp .send{flex-shrink:0;background:var(--vio);color:#140E1D;border-radius:13px;padding:0 1.15rem;font-weight:900;font-size:.95rem;}
+  .inp .send:hover{background:var(--vio-soft);}
+  .hintline{font-size:.72rem;color:#665682;text-align:center;padding:.45rem;background:var(--panel);border-top:1px solid var(--line);flex-shrink:0;}
+
+  .plank{display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;background:var(--panel2);border-top:1px solid var(--line);flex-shrink:0;flex-wrap:wrap;}
+  .plank .txt{color:var(--muted);font-size:.85rem;}
+  .plank input{flex:1;min-width:110px;background:#0B0710;}
+  .plank input.pass{max-width:120px;}
+  .plank .go{flex-shrink:0;background:transparent;color:var(--vio);border:2px solid var(--vio);border-radius:12px;padding:.7rem 1rem;font-weight:800;}
+
+  /* ============ ПАНЕЛЬ ПРЕЗИДЕНТА ============ */
+  .admin .screen{background:var(--ink);}
+  .a-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1rem;padding-top:calc(.7rem + env(safe-area-inset-top,0));background:var(--panel);border-bottom:1px solid var(--line);flex-shrink:0;}
+  .a-top h2{font-size:1.05rem;font-weight:900;}
+  .a-top h2 span{color:var(--vio);}
+  .a-top .exit{color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:.5rem .85rem;font-weight:800;font-size:.82rem;}
+  .a-top .exit:hover{color:var(--err);border-color:var(--err);}
+  .layout{flex:1;display:grid;grid-template-columns:300px 1fr;gap:.6rem;padding:.6rem;min-height:0;}
+  .side{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow-y:auto;min-height:0;}
+  .side::-webkit-scrollbar{width:6px;}
+  .side::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px;}
+  .side .grp{position:sticky;top:0;background:var(--panel);padding:.6rem .85rem;font-size:.8rem;font-weight:900;color:var(--vio-bl);color:var(--vio);border-bottom:1px solid var(--line);z-index:2;}
+  .side .tick{padding:.7rem .85rem;border-bottom:1px solid var(--line);cursor:pointer;border-left:3px solid transparent;transition:background .12s;}
+  .side .tick:hover{background:rgba(183,122,255,.06);}
+  .side .tick.active{background:rgba(183,122,255,.13);border-left-color:var(--vio);}
+  .side .tick .no{font-weight:900;color:var(--vio);font-size:.85rem;}
+  .side .tick .prev{font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.15rem;}
+  .side .tick .st{margin-top:.3rem;font-size:.68rem;padding:.25rem .6rem;}
+  .side .empty{padding:2rem 1rem;text-align:center;color:var(--muted);font-size:.85rem;}
+  .chatcol{background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+  .chatcol .csub{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.65rem .9rem;background:var(--panel2);border-bottom:1px solid var(--line);flex-shrink:0;}
+  .chatcol .csub .who{font-weight:900;font-size:.9rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .chatcol .cselect{flex:1;max-width:150px;background:#0B0710;border:1px solid var(--line);border-radius:11px;padding:.55rem .7rem;font-size:.82rem;color:var(--white);}
+
+  /* ============ МОБИЛЬНАЯ АДАПТАЦИЯ ============ */
+  @media(max-width:720px){
+    .layout{grid-template-columns:1fr;grid-template-rows:auto 1fr;grid-template-areas:"side" "chat";}
+    .side{grid-area:side;max-height:38%;}
+    .chatcol{grid-area:chat;}
+  }
+  @media(max-width:480px){
+    .row{grid-template-columns:1fr;}
+    .m{max-width:86%;}
+    .chatH{padding:.55rem .7rem;padding-top:calc(.55rem + env(safe-area-inset-top,0));}
+    .inp{padding:.6rem .7rem;padding-bottom:calc(.6rem + env(safe-area-inset-bottom,0));}
+    .inp .send{padding:0 1rem;}
+    .plank{flex-direction:column;align-items:stretch;}
+    .plank .pass{max-width:100%;width:100%;}
+  }
 </style>
 </head>
 <body>
-<div class="grid-bg"></div>
-<div class="wrap">
-  <a class="back" href="index.html">← К программе</a>
-  <div class="eyebrow">Исовская школа</div>
-  <h1>Сообщи <span class="hl">о буллинге</span></h1>
-  <p class="sub">Единственый способ сообщить о буллинге, безопастно, мы свяжемся с вами и решим ваш конфликт.</p>
+<input type="hidden" id="script_url" value="https://script.google.com/macros/s/AKfycbwHojcK55a-cJIEravWxDCMQwRmTJtwYRjpsOSoG-MqEWPby0ZRnWCkWsgvbI2sMVpC/exec">
+<button class="admin-trigger" id="adminTrigger" type="button" style="position:fixed;top:12px;right:14px;z-index:99;color:var(--vio-dim);font-size:.78rem;font-weight:800;background:rgba(20,14,29,.6);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;opacity:0;transition:opacity .2s,transform .2s;transform:translateY(4px);pointer-events:none;">🔒 Президенту</button>
 
-  <div class="card">
-    <div class="alert err" id="errorbox"></div>
-    <div class="alert ok" id="okbox"></div>
+<!-- ================= ПОРТАЛ УЧЕНИКА ================= -->
+<div class="portal" id="portal">
+  <div class="portal-inner">
+    <div class="portal-top">
+      <a class="back" href="index.html">← На главную</a>
+    </div>
+    <h1>Сообщи <span class="hl">без страха</span></h1>
+    <p class="sub">Попадаешь в трудную ситуацию или видишь травлю — напиши анонимно. Ответит президент лично, в чате, ты всегда видишь, что делается.</p>
 
-    <!-- Письмо отправится автоматически через твой Google Apps Script.
-         Скрипт шлёт с аккаунта mlokinone@gmail.com на kikolkin@yandex.ru. -->
-    <form id="letterform">
-      <!-- ⬇ ЗАМЕНИ ЗНАЧЕНИЕ APPS_SCRIPT_URL на адрес, который получишь при развёртывании -->
-      <input type="hidden" id="script_url" value="https://script.google.com/macros/s/AKfycbw0O0jkJDHjgar-2yhiH1tfvc5v7Qpo2urzWmNRNSQMfYn3W3IVmVuzx-XcPWAVzLzQ0Q/exec">
+    <div class="tabs" id="tabs">
+      <button class="tab active" id="tab-create" type="button">Сообщить<small>новая жалоба</small></button>
+      <button class="tab" id="tab-login" type="button">Войти в чат<small>тикет + пароль</small></button>
+    </div>
 
-      <div class="row">
-        <div class="field">
-          <label>Твоё ФИО <span class="req">*</span></label>
-          <input type="text" id="name" placeholder="Как тебя зовут?">
-        </div>
-        <div class="field">
-          <label>Класс <span class="req">*</span></label>
-          <input type="text" id="class" placeholder="Например, 7Б">
+    <!-- СООБЩИТЬ -->
+    <div class="pane active" id="pane-create">
+      <div class="card">
+        <div class="alert err" id="c-error"></div>
+        <form id="createForm">
+          <div class="row">
+            <div class="field"><label>Твоё имя <span class="pl">*</span></label><input type="text" id="c-name" autocomplete="off"></div>
+            <div class="field"><label>Класс <span class="pl">*</span></label><input type="text" id="c-class"></div>
+          </div>
+          <div class="field"><label>Что произошло? <span class="pl">*</span></label><textarea id="c-msg"></textarea></div>
+          <div class="note">После отправки получишь номер тикета и пароль — запиши их. По ним войдёшь в свой чат.</div>
+          <button class="btn" type="submit" id="c-btn"><span id="c-lbl">Отправить жалобу</span></button>
+        </form>
+        <div class="success" id="c-success" style="display:none;">
+          <div class="note">Жалоба зарегистрирована. Запиши данные — это вход в твой чат:</div>
+          <div class="big">
+            <div class="lbl">Номер тикета</div>
+            <div class="val" id="s-no">JB-0001</div>
+            <div class="lbl" style="margin-top:1rem;">Пароль</div>
+            <div class="val pass" id="s-pass">1234</div>
+          </div>
+          <div style="color:var(--muted);font-size:.85rem;margin-top:.8rem;">Потеряешь — чат не откроется (для безопасности).</div>
+          <div class="actions">
+            <button class="btn ghost" id="s-copy" type="button">📋 Скопировать</button>
+            <button class="btn" id="s-chat" type="button">Перейти в чат →</button>
+          </div>
         </div>
       </div>
+    </div>
 
-      <div class="field">
-        <label>Твоя жалоба <span class="req">*</span></label>
-        <textarea id="msg" placeholder="Напиши, кто, как и при каких условиях тебя обижает, мы поможем тебею."></textarea>
+    <!-- ВОЙТИ В ЧАТ -->
+    <div class="pane" id="pane-login">
+      <div class="card">
+        <div class="alert err" id="l-error"></div>
+        <div class="note">Введи номер тикета и пароль, которые получил при отправке.</div>
+        <form id="accessForm">
+          <div class="row">
+            <div class="field"><label>Номер тикета <span class="pl">*</span></label><input type="text" id="acc-no" placeholder="JB-0001" style="text-transform:uppercase;"></div>
+            <div class="field"><label>Пароль <span class="pl">*</span></label><input type="text" id="acc-pass" inputmode="numeric" maxlength="4"></div>
+          </div>
+          <button class="btn" type="submit"><span id="acc-lbl">Открыть чат</span></button>
+        </form>
       </div>
+    </div>
+  </div>
+</div>
 
-      <label class="consent">
-        <input type="checkbox" id="consent">
-        <span>Согласен(на), что моё письмо будет передано директору и/или администрации посёлка, мои слова могут быть использованы против меня и других, о ком я сообщил в письме.</span>
-      </label>
+<!-- ================= ЭКРАН ЧАТА УЧЕНИКА ================= -->
+<div class="screen" id="chatScreen">
+  <div class="chatH">
+    <div class="left">
+      <button class="backb" id="chat-back" type="button">←</button>
+      <div class="who">
+        <div class="no" id="chat-no">—</div>
+        <div class="from" id="chat-from"></div>
+      </div>
+    </div>
+    <span class="st" id="chat-status">Открыт</span>
+  </div>
+  <div class="msgs" id="chat-msgs"></div>
+  <div class="inp">
+    <input type="text" id="chat-inp" placeholder="Напиши сообщение…" autocomplete="off">
+    <button class="send" id="chat-send" type="button">Отправить</button>
+  </div>
+  <div class="hintline">Ctrl/Cmd + Enter — отправить</div>
+  <div class="plank">
+    <span class="txt">Открыть <b style="color:var(--white);">другой</b> тикет:</span>
+    <input type="text" id="sw-no" placeholder="JB-0001" style="text-transform:uppercase;">
+    <input type="text" id="sw-pass" class="pass" placeholder="Пароль" inputmode="numeric" maxlength="4">
+    <button class="go" id="sw-btn" type="button">Открыть</button>
+  </div>
+</div>
 
-      <button type="submit" id="submit">
-        <span class="spinner" id="spinner"><span class="ring"></span>Отправляем…</span>
-        <span id="btnlabel">Отправить жалобу</span>
-      </button>
-      <p class="hint">Письмо прилетит мне автоматически. Если что-то срочное — напиши ещё раз или найди в школе.</p>
-    </form>
+<!-- ================= ЭКРАН ПАНЕЛИ ПРЕЗИДЕНТА ================= -->
+<div class="screen admin" id="adminScreen">
+  <!-- вход -->
+  <div class="screen on" id="a-login-screen" style="justify-content:center;align-items:center;padding:1.5rem;">
+    <div style="width:min(420px,100%);">
+      <div class="note" style="text-align:center;">Вход для президента — панель буллинг-чатов.</div>
+      <div class="card" style="margin-top:.8rem;">
+        <div class="alert err" id="al-error"></div>
+        <form id="adminLoginForm">
+          <div class="field"><label>Логин</label><input type="text" id="a-login" autocomplete="username"></div>
+          <div class="field"><label>Пароль</label><input type="password" id="a-pass" autocomplete="current-password"></div>
+          <button class="btn" type="submit"><span id="al-lbl">Войти</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- рабочая панель -->
+  <div class="screen" id="a-panel-screen">
+    <div class="a-top">
+      <h2>Панель <span>буллинг-чатов</span></h2>
+      <button class="exit" id="logout" type="button">Выйти</button>
+    </div>
+    <div class="layout">
+      <div class="side" id="side-list"><div class="empty">Загрузка…</div></div>
+      <div class="chatcol">
+        <div class="csub">
+          <div class="who" id="ap-who">Выбери тикет слева</div>
+          <span class="st" id="ap-status">—</span>
+        </div>
+        <div class="msgs" id="ap-msgs" style="flex:1;"><div class="empty">Нажми на тикет слева.</div></div>
+        <div class="inp">
+          <select id="ap-status-select" class="cselect">
+            <option value="Открыт">Открыт</option>
+            <option value="В работе">В работе</option>
+            <option value="Решён">Решён</option>
+            <option value="Закрыт">Закрыт</option>
+          </select>
+          <input type="text" id="ap-inp" placeholder="Ответ ученику…" autocomplete="off">
+          <button class="send" id="ap-send" type="button">Отправить</button>
+        </div>
+        <div class="hintline">Ctrl/Cmd + Enter — отправить</div>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
-  const TO_EMAIL='kikolkin@yandex.ru';
-  // URL твоего Google Apps Script (заменится после развёртывания)
-  const APPS_SCRIPT_URL=document.getElementById('script_url').value;
+(function(){
+  "use strict";
+  var URL = document.getElementById('script_url').value;
+  var PL = 'ВСТАВЬ_URL_БУЛЛИНГ_СЮДА';
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function stClass(s){ if(s==='В работе')return' work';if(s==='Решён')return' done';if(s==='Закрыт')return' closed';return''; }
+  function alert(b,msg,kind){ b.textContent=msg; b.className='alert '+(kind||'err'); b.style.display='block'; }
+  function clr(b){ b.style.display='none'; b.textContent=''; }
+  function setBusy(btn,on,alt){ btn.disabled=on; if(alt) alt.textContent = on? 'Пожалуйста, подождите…' : btn.dataset.label||''; }
 
-  const form=document.getElementById('letterform');
-  const errorbox=document.getElementById('errorbox');
-  const okbox=document.getElementById('okbox');
-  const name=document.getElementById('name');
-  const cls=document.getElementById('class');
-  const msg=document.getElementById('msg');
-  const consent=document.getElementById('consent');
-  const submit=document.getElementById('submit');
-  const spinner=document.getElementById('spinner');
-  const btnlabel=document.getElementById('btnlabel');
+  function api(action,data){
+    if(!URL || URL.indexOf(PL)===0 || URL.indexOf('script.google.com')===-1){
+      return Promise.resolve({ok:false,error:'Скрипт ещё не подключён: вставь URL веб-приложения.'});
+    }
+    return fetch(URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(Object.assign({action:action},data||{}))})
+      .then(function(r){ return r.text().then(function(t){ try{return JSON.parse(t);}catch(e){return {ok:false,error:'Сервер вернул неожиданный ответ.'};} }); },
+        function(){ return {ok:false,error:'Нет связи со скриптом.'}; });
+  }
 
-  function showError(t){okbox.style.display='none';errorbox.textContent=t;errorbox.style.display='block';}
-  function showOk(t){errorbox.style.display='none';okbox.textContent=t;okbox.style.display='block';}
-  function setBusy(b){submit.disabled=b;spinner.classList.toggle('show',b);btnlabel.style.display=b?'none':'inline';}
+  function fmtTime(t){
+    if(!t) return '';
+    // 07.12.2026 23:17 или уже короткая строка
+    if(/^\d{2}\.\d{2}\.\d{4}/.test(t)) return t;
+    var d=new Date(t);
+    if(isNaN(d)) return '';
+    return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  }
+  function renderMsgs(el,msgs,isPresident){
+    if(!msgs || !msgs.length){ el.innerHTML='<div class="empty">Пока нет сообщений. Напиши первым.</div>'; return; }
+    var h='';
+    msgs.forEach(function(m){
+      var chief = (m.sender==='Президент');
+      var who = chief ? 'Президент' : (isPresident ? 'Ученик' : 'Ты');
+      var cls = chief ? 'chief' : (isPresident ? 'me' : 'me');
+      h+='<div class="m '+cls+'"><div class="mh">'+esc(who)+'</div>'+esc(m.msg)+'<div class="mt">'+esc(fmtTime(m.time))+'</div></div>';
+    });
+    el.innerHTML=h;
+    el.scrollTop=el.scrollHeight;
+  }
 
-  form.addEventListener('submit',async function(e){
+  // ---- Вкладки портала ----
+  function showPane(name){
+    $('tab-create').classList.toggle('active', name==='create');
+    $('tab-login').classList.toggle('active', name==='login');
+    $('pane-create').classList.toggle('active', name==='create');
+    $('pane-login').classList.toggle('active', name==='login');
+  }
+  $('tab-create').addEventListener('click', function(){ showPane('create'); });
+  $('tab-login').addEventListener('click', function(){ showPane('login'); });
+
+  // ---- Подать жалобу ----
+  $('createForm').addEventListener('submit', function(e){
     e.preventDefault();
-    errorbox.style.display='none';okbox.style.display='none';
-
-    const n=name.value.trim();
-    const c=cls.value.trim();
-    const m=msg.value.trim();
-    if(!n||!c){showError('Пожалуйста, напиши имя и класс — они обязательны.');return;}
-    if(!m){showError('Письмо то напиши');return;}
-    if(!consent.checked){showError('Отметь согласие — без него письмо не отправится.');return;}
-    if(!APPS_SCRIPT_URL||APPS_SCRIPT_URL.indexOf('ВСТАВЬ_URL')===0){
-      showError('Отправка ещё не включена. Скажи Марку, что нужно развернуть форму (см. инструкцию).');return;
-    }
-
-    setBusy(true);
-    try{
-      const resp=await fetch(APPS_SCRIPT_URL,{
-        method:'POST',
-        headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify({name:n, klas:c, msg:m, consent:consent.checked})
-      });
-      const data=await resp.json();
-      if(data && data.ok===true){
-        form.reset();
-        showOk(data.message||'Письмо отправлено!');
-      } else {
-        showError((data&&data.error)||'Не получилось отправить. Попробуй ещё раз.');
-      }
-    }catch(err){
-      showError('Не удалось отправить. Проверь интернет и попробуй ещё раз.');
-    }finally{
-      setBusy(false);
-    }
+    var eb=$('c-error'); clr(eb);
+    var n=$('c-name').value.trim(), k=$('c-class').value.trim(), m=$('c-msg').value.trim();
+    if(!n||!k){ alert(eb,'Укажи имя и класс.'); return; }
+    if(!m){ alert(eb,'Напиши, что произошло.'); return; }
+    setBusy($('c-btn'),true,$('c-lbl'));
+    api('bullying_create',{name:n,klas:k,msg:m}).then(function(d){
+      if(d.ok){
+        $('c-name').value='';$('c-class').value='';$('c-msg').value='';
+        $('s-no').textContent=d.number;
+        $('s-pass').textContent=d.password;
+        $('createForm').style.display='none';
+        $('c-success').style.display='block';
+      } else alert(eb, d.error||'Не получилось отправить.');
+    }).catch(function(){ alert(eb,'Не удалось отправить. Проверь интернет.'); })
+    .finally(function(){ setBusy($('c-btn'),false,$('c-lbl')); });
   });
+  $('s-copy').addEventListener('click', function(){
+    var t=$('s-no').textContent+' пароль '+$('s-pass').textContent;
+    if(navigator.clipboard) navigator.clipboard.writeText(t).catch(function(){});
+    var b=$('s-copy'); b.textContent='✓ Скопировано';
+    setTimeout(function(){ b.textContent='📋 Скопировать'; },1500);
+  });
+  $('s-chat').addEventListener('click', function(){
+    $('acc-no').value=$('s-no').textContent;
+    $('acc-pass').value=$('s-pass').textContent;
+    showPane('login');
+    $('accessForm').dispatchEvent(new Event('submit'));
+  });
+
+  // ---- Вход в чат ученика ----
+  var curTicket=null, curPass=null;
+  function openStudent(no,pw){
+    var eb=$('l-error'); clr(eb);
+    no=no.trim().toUpperCase(); pw=pw.trim();
+    if(!no||!pw){ alert(eb,'Введи номер тикета и пароль.'); return; }
+    var b=$('accessForm').querySelector('.btn'); setBusy(b,true,$('acc-lbl'));
+    api('bullying_access',{number:no,password:pw}).then(function(d){
+      if(d.ok){
+        curTicket=d.ticket; curPass=pw;
+        enterChatScreen();
+        $('chat-no').textContent=d.ticket.number;
+        $('chat-from').textContent=d.ticket.name+' · '+d.ticket.klass;
+        var st=$('chat-status'); st.textContent=esc(d.ticket.status); st.className='st'+stClass(d.ticket.status);
+        renderMsgs($('chat-msgs'), d.messages||[], false);
+      } else alert(eb, d.error||'Неверный номер или пароль.');
+    }).catch(function(){ alert(eb,'Не удалось открыть чат.'); })
+    .finally(function(){ setBusy(b,false,$('acc-lbl')); });
+  }
+  $('accessForm').addEventListener('submit', function(e){ e.preventDefault(); openStudent($('acc-no').value,$('acc-pass').value); });
+  $('sw-btn').addEventListener('click', function(){
+    var eb=$('l-error'); clr(eb);
+    openStudent($('sw-no').value,$('sw-pass').value);
+  });
+  function enterChatScreen(){ $('chatScreen').classList.add('on'); $('portal').style.display='none'; }
+  function exitChatScreen(){ $('chatScreen').classList.remove('on'); $('portal').style.display=''; }
+  $('chat-back').addEventListener('click', function(){ exitChatScreen(); });
+  $('chat-send').addEventListener('click', function(){
+    var inp=$('chat-inp'); var t=inp.value.trim();
+    if(!t||!curTicket) return;
+    inp.value='';
+    api('bullying_send',{number:curTicket.number,password:curPass,msg:t}).then(function(d){
+      if(d.ok) renderMsgs($('chat-msgs'), d.messages||[], false);
+    }).catch(function(){});
+  });
+  $('chat-inp').addEventListener('keydown', function(ev){
+    if(ev.key==='Enter' && (ev.ctrlKey||ev.metaKey)){ ev.preventDefault(); $('chat-send').click(); }
+  });
+
+  // ---- Панель президента ----
+  var token=sessionStorage.getItem('bully_token')||null;
+  var aLogin=sessionStorage.getItem('bully_login')||null;
+  var openNo=null, dirtyStatus=false, refreshT=null, sideScroll=0;
+
+  function openAdmin(){
+    var main=$('portal'), c=$('chatScreen'), a=$('adminScreen');
+    main.style.display='none'; c.classList.remove('on'); a.classList.add('on');
+    if(token && aLogin){ showPanel(); } else { showLogin(); }
+  }
+  function closeAdmin(){
+    $('adminScreen').classList.remove('on');
+    if($('chatScreen').classList.contains('on')){ $('portal').style.display='none'; }
+    else { $('portal').style.display=''; }
+  }
+  function showLogin(){ $('a-login-screen').classList.add('on'); $('a-panel-screen').classList.remove('on'); }
+  function showPanel(){ $('a-login-screen').classList.remove('on'); $('a-panel-screen').classList.add('on'); loadSide(); startRefresh(); }
+
+  var trig=$('adminTrigger');
+  function rev(){ trig.style.opacity='1'; trig.style.transform='none'; trig.style.pointerEvents='auto'; }
+  function hd(){ trig.style.opacity='0'; trig.style.transform='translateY(4px)'; trig.style.pointerEvents='none'; }
+  document.addEventListener('mousemove', function(ev){ if(ev.clientX>window.innerWidth-170 && ev.clientY<100) rev(); else hd(); });
+  trig.addEventListener('mouseenter', rev);
+  trig.addEventListener('mouseleave', hd);
+  trig.addEventListener('click', function(){ openAdmin(); hd(); });
+  document.addEventListener('keydown', function(ev){
+    if((ev.ctrlKey||ev.metaKey) && ev.shiftKey && /^[AaAa]$/.test(ev.key||'')){ ev.preventDefault(); openAdmin(); }
+  });
+
+  $('adminLoginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    clr($('al-error'));
+    var l=$('a-login').value.trim(), p=$('a-pass').value;
+    if(!l||!p){ alert($('al-error'),'Введи логин и пароль.'); return; }
+    setBusy($('adminLoginForm').querySelector('.btn'),true,$('al-lbl'));
+    api('bullying_login',{login:l,password:p}).then(function(d){
+      if(d.ok){
+        token=d.token; aLogin=d.login;
+        sessionStorage.setItem('bully_token',token);
+        sessionStorage.setItem('bully_login',aLogin);
+        showPanel();
+      } else alert($('al-error'), d.error||'Неверный логин или пароль.');
+    }).catch(function(){ alert($('al-error'),'Не удалось войти.'); })
+    .finally(function(){ setBusy($('adminLoginForm').querySelector('.btn'),false,$('al-lbl')); });
+  });
+  $('logout').addEventListener('click', function(){
+    token=null;aLogin=null;openNo=null;
+    sessionStorage.removeItem('bully_token');sessionStorage.removeItem('bully_login');
+    stopRefresh(); showLogin();
+  });
+
+  // ---- Список (без мигания) ----
+  function refreshSide(){
+    api('bullying_list',{token:token}).then(function(d){
+      if(d.ok) renderSide(d.tickets||[]);
+    }).catch(function(){});
+  }
+  function loadSide(){ $('side-list').innerHTML='<div class="empty">Загрузка…</div>'; refreshSide(); }
+  function renderSide(list){
+    if(!list.length){ $('side-list').innerHTML='<div class="empty">Пока нет тикетов.</div>'; return; }
+    var groups={};
+    list.forEach(function(t){
+      var key=(t.name+' '+t.klass).toLowerCase();
+      if(!groups[key]) groups[key]={name:t.name,klass:t.klass,items:[]};
+      groups[key].items.push(t);
+    });
+    var h='';
+    Object.keys(groups).forEach(function(key){
+      var g=groups[key];
+      h+='<div class="grp">'+esc(g.name)+' · '+esc(g.klass)+' <span style="opacity:.6;">('+g.items.length+')</span></div>';
+      g.items.forEach(function(t){
+        h+='<div class="tick'+(openNo===t.number?' active':'')+'" data-no="'+esc(t.number)+'">'
+          +'<div class="no">'+esc(t.number)+'</div>'
+          +'<div class="prev">'+esc(t.msg.slice(0,40))+'</div>'
+          +'<span class="st'+stClass(t.status)+'">'+esc(t.status)+'</span>'
+        +'</div>';
+      });
+    });
+    $('side-list').innerHTML=h;
+    $('side-list').scrollTop=sideScroll;
+    [].forEach.call($('side-list').querySelectorAll('.tick'), function(el){
+      el.addEventListener('click', function(){ openTicket(el.dataset.no); });
+    });
+  }
+  $('side-list').addEventListener('scroll', function(){ sideScroll=$('side-list').scrollTop; }, {passive:true});
+  $('ap-status-select').addEventListener('change', function(){ dirtyStatus=true; });
+  function setSel(v){ if(!dirtyStatus) $('ap-status-select').value=v; }
+
+  function openTicket(no){
+    openNo=no; dirtyStatus=false;
+    [].forEach.call($('side-list').querySelectorAll('.tick'), function(el){ el.classList.toggle('active', el.dataset.no===no); });
+    $('ap-who').textContent=no;
+    $('ap-msgs').innerHTML='<div class="empty">Загрузка…</div>';
+    api('bullying_open',{token:token,number:no}).then(function(d){
+      if(!d.ok) return;
+      $('ap-who').textContent=d.ticket.number+' — '+esc(d.ticket.name)+' · '+esc(d.ticket.klass);
+      var st=$('ap-status'); st.textContent=esc(d.ticket.status); st.className='st'+stClass(d.ticket.status);
+      setSel(d.ticket.status);
+      renderMsgs($('ap-msgs'), d.messages||[], true);
+    });
+  }
+
+  function loadMsgs(no, cb){
+    api('bullying_open',{token:token,number:no}).then(function(d){
+      if(d.ok && d.ticket){
+        var st=$('ap-status'); st.textContent=esc(d.ticket.status); st.className='st'+stClass(d.ticket.status);
+        setSel(d.ticket.status);
+        renderMsgs($('ap-msgs'), d.messages||[], true);
+      }
+      if(cb) cb();
+    }).catch(function(){});
+  }
+
+  $('ap-send').addEventListener('click', function(){
+    if(!openNo) return;
+    var st=$('ap-status-select').value;
+    var t=$('ap-inp').value.trim();
+    api('bullying_status',{token:token,number:openNo,status:st}).then(function(){
+      dirtyStatus=false;
+      if(t){
+        $('ap-inp').value='';
+        api('bullying_reply',{token:token,number:openNo,msg:t}).then(function(d){
+          if(d.ok) renderMsgs($('ap-msgs'), d.messages||[], true);
+        });
+      }
+    }).finally(function(){ refreshSide(); });
+  });
+  $('ap-inp').addEventListener('keydown', function(ev){
+    if(ev.key==='Enter' && (ev.ctrlKey||ev.metaKey)){ ev.preventDefault(); $('ap-send').click(); }
+  });
+  function startRefresh(){ stopRefresh(); refreshT=setInterval(function(){ if(token&&openNo) loadMsgs(openNo); if(token) refreshSide(); },8000); }
+  function stopRefresh(){ if(refreshT){ clearInterval(refreshT); refreshT=null; } }
+})();
 </script>
 </body>
 </html>
