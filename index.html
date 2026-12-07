@@ -49,15 +49,6 @@
   }
   a{color:inherit;text-decoration:none}
 
-  /* ===== ФОНОВЫЕ ЭФФЕКТЫ ===== */
-  body::before,body::after{
-    content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;
-    filter:blur(80px);opacity:.4;animation:floatGlow 15s ease-in-out infinite alternate;
-  }
-  body::before{width:400px;height:400px;right:-150px;top:20%;background:radial-gradient(circle,var(--turq-glow-strong),transparent 70%)}
-  body::after{width:320px;height:320px;left:-120px;bottom:10%;background:radial-gradient(circle,var(--turq-glow),transparent 70%);animation-delay:-7s}
-  @keyframes floatGlow{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-50px,30px,0) scale(1.12)}100%{transform:translate3d(30px,-30px,0) scale(.95)}}
-
   /* ===== ШАПКА ===== */
   header.site-head{
     position:fixed;top:0;left:0;right:0;z-index:60;
@@ -161,9 +152,9 @@
     background-image:linear-gradient(rgba(0,217,176,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,217,176,.05) 1px,transparent 1px);
     background-size:56px 56px;
   }
-  .orb{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,rgba(0,217,176,.32),rgba(0,217,176,.05) 60%,transparent 72%);animation:floatGlow 15s ease-in-out infinite alternate}
-  .orb.tl{width:52vw;height:52vw;top:-24vw;left:-16vw}
-  .orb.br{width:38vw;height:38vw;bottom:-16vw;right:-12vw;opacity:.7;animation-delay:-7s}
+  /* Орбы убраны, класс оставлен на случай, если понадобится в будущем, но без стилей */
+  .orb{display:none;}
+  
   .wrap{position:relative;z-index:2;width:min(var(--max),100%);display:flex;flex-direction:column;align-items:center}
 
   .eyebrow{
@@ -317,6 +308,19 @@
   .contact-links a:hover{transform:translateY(-4px) scale(1.05);border-color:rgba(127,232,214,.4);box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 30px var(--turq-glow)}
   .contact-links a svg{width:18px;height:18px;fill:var(--turq)}
 
+  /* ФИОЛЕТОВАЯ ССЫЛКА В КОНТАКТАХ */
+  .contact-links a.purple-link{
+    background:linear-gradient(145deg, rgba(157,78,221,.14), rgba(106,13,173,.08));
+    border:1px solid var(--purple-border);
+    color:#d4c2e8;
+  }
+  .contact-links a.purple-link svg{fill:var(--purple-soft)}
+  .contact-links a.purple-link:hover{
+    border-color:var(--purple-soft);
+    box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 30px var(--purple-glow-strong);
+    color:#fff;
+  }
+
   /* ===== БОКОВАЯ НАВИГАЦИЯ ===== */
   nav.side-nav{
     position:fixed;right:.9rem;top:50%;transform:translateY(-50%);z-index:55;
@@ -383,7 +387,6 @@
   <!-- 1. ТИТУЛ -->
   <section id="slide-1">
     <div class="grid-bg"></div>
-    <div class="orb tl"></div>
     <div class="wrap">
       <div class="eyebrow">Выборы Президента Исовской школы · 2026</div>
       <h1><span>У вас есть проблема?<br>Мы решим её.</span></h1>
@@ -399,7 +402,6 @@
   <!-- 2. ПРОГРАММА -->
   <section id="slide-2">
     <div class="grid-bg"></div>
-    <div class="orb br"></div>
     <div class="wrap">
       <div class="eyebrow animate-on-scroll">моя программа</div>
       <h2 class="animate-on-scroll delay-1">Пять направлений <span class="hl">работы</span></h2>
@@ -417,7 +419,6 @@
   <!-- 3. ФИШКА + БУЛЛИНГ + ИНСТРУМЕНТЫ -->
   <section id="slide-3">
     <div class="grid-bg"></div>
-    <div class="orb tl" style="opacity:.7"></div>
     <div class="wrap">
       <div class="eyebrow animate-on-scroll">фишка кампании</div>
       <h2 class="animate-on-scroll delay-1">Напиши мне — <span class="hl">я донесу</span></h2>
@@ -463,7 +464,6 @@
   <!-- 4. ПЛАН + ОБРАЩЕНИЕ + ГОЛОСОВАНИЕ -->
   <section id="slide-4">
     <div class="grid-bg"></div>
-    <div class="orb br"></div>
     <div class="wrap">
       <div class="eyebrow animate-on-scroll">план действий</div>
       <h2 class="animate-on-scroll delay-1">Первый месяц и <span class="hl">полугодие</span></h2>
@@ -511,7 +511,8 @@
           <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
           Telegram
         </a>
-        <a href="https://is.mmyu.ru/jb" target="_blank">
+        <!-- ФИОЛЕТОВАЯ ССЫЛКА -->
+        <a href="https://is.mmyu.ru/jb" target="_blank" class="purple-link">
           <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
           Написать по буллингу
         </a>
